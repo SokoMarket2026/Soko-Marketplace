@@ -121,3 +121,126 @@ function addProduct() {
 
 </body>
 </html>
+ html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soko Marketplace</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7f5;
+  color: #222;
+}
+header {
+  background: #087b48;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
+.hero {
+  text-align: center;
+  padding: 35px 15px;
+  background: #e1f4e9;
+}
+h2 { color: #087b48; }
+.card {
+  background: white;
+  margin: 20px auto;
+  padding: 25px;
+  max-width: 400px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px #ddd;
+}
+button {
+  background: #087b48;
+  color: white;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 7px;
+  font-size: 16px;
+}
+input {
+  width: 90%;
+  padding: 12px;
+  margin: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+footer {
+  background: #087b48;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>SOKO MARKETPLACE</h1>
+<p>Buy & Sell with Pi</p>
+</header>
+
+<section class="hero">
+<h2>Welcome to Soko Marketplace</h2>
+<p>Discover products. Connect with sellers. Trade with Pi.</p>
+</section>
+
+<div class="card">
+<h2>Our Marketplace</h2>
+<p>Discover products from African sellers.</p>
+<button onclick="showProducts()">Explore Products</button>
+</div>
+
+<div class="card">
+<h2>Sell Your Products</h2>
+<input id="product" placeholder="Product name">
+<input id="price" placeholder="Price in Pi">
+<button onclick="addProduct()">Add Product</button>
+</div>
+
+<div class="card">
+<h2>Available Products</h2>
+<div id="products">
+<p>No products listed yet.</p>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Soko Marketplace</p>
+<p>Powered by Pi Network</p>
+</footer>
+
+<script>
+function showProducts() {
+  document.getElementById("products").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function addProduct() {
+  let name = document.getElementById("product").value;
+  let price = document.getElementById("price").value;
+
+  if (!name || !price || Number(price) <= 0) {
+    alert("Please enter product name and valid price.");
+    return;
+  }
+
+  let item = document.createElement("p");
+  item.textContent = name + " - " + price + " Pi";
+  document.getElementById("products").appendChild(item);
+
+  document.getElementById("product").value = "";
+  document.getElementById("price").value = "";
+}
+</script>
+
+</body>
+</html>
