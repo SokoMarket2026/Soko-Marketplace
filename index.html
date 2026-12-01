@@ -14,7 +14,79 @@
       background: #f5f3ff;
       color: #222;
     }
-    header {
+    header 
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+
+<script>
+Pi.init({
+  version: "2.0",
+  sandbox: true
+});
+
+let piUser = null;
+
+async function loginWithPi() {
+  try {
+    const auth = await Pi.authenticate(
+      ["username", "payments"],
+      function(payment) {
+        fetch("/api/payments/incomplete", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(payment)
+        });
+      }
+    );
+
+    piUser = auth.user;
+    alert("Welcome " + auth.user.username);
+
+  } catch (error) {
+    alert("Pi login failed: " + error.message);
+  }
+}
+
+async function payWithPi(amount, productName, orderId) {
+  if (!piUser) {
+    alert("Please login with Pi first");
+    return;
+  }
+
+  Pi.createPayment({
+    amount: Number(amount),
+    memo: "Soko Marketplace - " + productName,
+    metadata: {
+      orderId: orderId,
+      productName: productName
+    }
+  }, {
+    onReadyForServerApproval: function(paymentId) {
+      fetch("/api/payments/approve", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({paymentId})
+      });
+    },
+
+    onReadyForServerCompletion: function(paymentId, txid) {
+      fetch("/api/payments/complete", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({paymentId, txid})
+      });
+    },
+
+    onCancel: function(paymentId) {
+      alert("Payment cancelled");
+    },
+
+    onError: function(error) {
+      alert("Payment error: " + error.message);
+    }
+  });
+}
+</script>
+{
       background: #5424a8;
       color: white;
       padding: 25px 15px;
